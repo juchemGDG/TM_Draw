@@ -1,4 +1,4 @@
-# TM-Draw 2.1.6 – Bedienungsanleitung
+# TM-Draw 2.2.0 – Bedienungsanleitung
 
 Browserbasierter Zeichnungseditor für die Technische Mechanik. Online: https://kn-rbg.github.io/Programm_technische_Mechanik/
 
@@ -98,3 +98,6 @@ Kräftezerlegung: globale und lokale Komponenten erhalten konsequent die Indizes
 
 ## Verschieben entlang der Wirkungslinie (2.1.6)
 Umschalt-Taste vor dem Ziehen eines Kraftpfeils gedrückt halten. Der angeklickte Kraftpfeil wird einzeln entlang seiner Wirkungslinie verschoben, auch innerhalb einer Gruppe und an einem überlagerten Knoten. Betrag, Richtung und Gruppenzugehörigkeit bleiben erhalten, die bisherige Befestigung wird beim tatsächlichen Verschieben gelöst. Eine gekoppelte Wirkungslinie bleibt an ihrer bisherigen Position. Beschriftungen sind weiterhin separat verschiebbar. Objektsperre bleibt wirksam.
+
+## Oberfläche im Stil des PAP-Editors (2.2.0)
+Die Oberfläche entspricht jetzt den Schwester-Apps PAP-, Mindmap- und IBD-Editor (siehe Abschnitt „Oberfläche“). Neu: dunkle Seitenleiste mit Symbolkarten, Raster/Fang und Maßstäbe unten in der Seitenleiste, Menüleiste mit Freischnitt als hervorgehobenem Menü, Dialoge mit einheitlicher Knopfzeile, Hilfe-Fenster „Hilfe & Bedienung“, Footer mit Lizenz- und Datenschutzhinweisen. Auf iPad und schmalen Bildschirmen werden die Seitenleisten zu Overlays, die Menüleiste öffnet sich über ⋮. Ausgewählte Elemente lassen sich auch mit ⌫ löschen. Zeichen- und Freischnittfunktionen sowie das Dateiformat sind unverändert.

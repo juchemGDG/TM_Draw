@@ -1,5 +1,8 @@
 # Versionshistorie
 
+## 2.2.0
+Neue Oberfläche im Stil des PAP-Editors: dunkle Seitenleiste mit Symbolkarten, Raster/Fang und Maßstäben, zweizeilige Topbar mit Statuszeile, Löschen-Knopf und Menüleiste, Dialoge und Hilfe wie in den Schwester-Apps, Footer mit Lizenz- und Datenschutzhinweisen, eigenes App-Icon. iPad und schmale Bildschirme: Seitenleisten als Overlays, Menüleiste hinter ⋮. Löschen auch mit der ⌫-Taste. MIT-Lizenz. Zeichen- und Freischnittlogik sowie Dateiformat unverändert.
+
 ## 2.1.6
 Umschalt-Taste vor dem Ziehen eines Kraftpfeils gedrückt halten. Der angeklickte Kraftpfeil wird einzeln entlang seiner Wirkungslinie verschoben, auch innerhalb einer Gruppe und an einem überlagerten Knoten. Betrag, Richtung und Gruppenzugehörigkeit bleiben erhalten, die bisherige Befestigung wird beim tatsächlichen Verschieben gelöst. Eine gekoppelte Wirkungslinie bleibt an ihrer bisherigen Position. Beschriftungen sind weiterhin separat verschiebbar. Objektsperre bleibt wirksam.
 
