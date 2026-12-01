@@ -26,3 +26,14 @@
   get("canvas-container").addEventListener("pointerdown",()=>{if(narrow()){hide("Left");hide("Right")}},true);
   get("palette").addEventListener("click",ev=>{if(narrow()&&ev.target.closest(".palette-items button"))hide("Left")});
 })();
+
+/* Löschen auch mit der ⌫-Taste (Mac-Tastaturen haben keine Entf-Taste).
+   editor.js reagiert nur auf "Delete"; hier wird "Backspace" ergänzt.
+   Wie im Editor: nicht beim Tippen in Eingabefeldern und nicht in Dialogen. */
+document.addEventListener("keydown",ev=>{
+  if(ev.key!=="Backspace"||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  if(ev.target.closest("input,textarea,select,[contenteditable],dialog"))return;
+  ev.preventDefault();   // verhindert in manchen Browsern "Seite zurück"
+  const del=document.getElementById("delete");
+  if(!del.disabled)del.click();
+});
