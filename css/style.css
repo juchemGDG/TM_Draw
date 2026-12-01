@@ -703,35 +703,96 @@ dialog select:focus {
 #footer p { margin: 0; }
 #footer a { color: #1d4ed8; }
 
-/* ─── Dialoge (werden in einem eigenen Schritt an den PAP-Stil angepasst) ── */
-dialog::backdrop { background: #18212c55; }
-#exportDialog, #helpDialog, #historyDialog, #scaleDialog, #freeBodyDialog,
-#sectionDialog, #decompDialog, #resultantDialog, #areaConvertDialog {
-  border: 1px solid #aab5c2;
-  border-radius: 8px;
-  padding: 20px;
-  max-width: min(580px, 95vw);
-  max-height: 85vh;
+/* ─── Dialoge (wie die Modals im PAP-Editor) ──────────────── */
+dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 24px;
+  width: 100%;
+  max-width: min(90vw, 520px);
+  max-height: 88vh;
   overflow: auto;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
-#helpDialog { max-width: 440px; }
-#scaleForm > label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0; }
-.scale-field { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-weight: 400; }
-.scale-field input { width: 120px; padding: 7px; border: 1px solid #aab5c2; border-radius: 4px; }
-.scale-field select { padding: 6px; }
-.scale-note { font-size: 13px; color: #526174; line-height: 1.4; }
-.scale-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 15px; }
-#scalePreview { font-size: 13px; color: #334155; }
-#historyDialog dt { font-weight: 700; margin-top: 12px; }
-#historyDialog dd { margin: 4px 0 8px; line-height: 1.4; }
-#freeBodyLength { width: 85px; padding: 5px; }
-#sectionDialog input { width: 95px; }
-#sectionDialog select { max-width: 100%; }
-.decomp-fields { margin: 12px 0; padding: 10px; border: 1px solid #aab5c2; }
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+#exportDialog, #scaleDialog, #decompDialog, #resultantDialog, #areaConvertDialog { max-width: min(90vw, 460px); }
+#sectionDialog, #freeBodyDialog { max-width: min(90vw, 580px); }
+
+dialog h2 { font-size: 16px; margin: 0 0 12px; color: #0f172a; }
+dialog p { margin: 0 0 12px; }
+dialog small { display: block; font-size: 12px; color: #64748b; line-height: 1.45; }
+dialog label { color: #334155; }
+
+dialog input:not([type=checkbox]):not([type=radio]),
+dialog select,
+dialog textarea {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  max-width: 100%;
+}
+
+dialog input[type=checkbox] { accent-color: #2563eb; margin: 0 6px 0 0; vertical-align: middle; }
+
+/* Knopfzeile unten rechts: Abbrechen (grau), dann Hauptaktion (blau) */
+.dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.dialog-buttons button { padding: 9px 18px; font-size: 14px; }
+
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:not(:disabled):hover { background: #4f46e5; }
+.btn-primary:not(:disabled):active { background: #1d4ed8; }
+
+/* Gruppen in den Freischnitt-Dialogen */
+.decomp-fields {
+  margin: 14px 0;
+  padding: 10px 14px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.decomp-fields legend { padding: 0 6px; font-weight: bold; color: #2563eb; font-size: 13px; }
 .decomp-fields label { display: block; margin: 6px 0; }
-.decomp-fields select { max-width: 100%; }
+.decomp-fields select { display: block; width: 100%; margin-top: 3px; background: #fff; }
 .decomp-fields input[type=checkbox] { width: auto !important; }
-.decomp-fields small { display: block; }
+
+/* Export */
+#exportError { color: #b91c1c; }
+#exportSize { color: #2563eb; font-weight: bold; font-size: 12px; }
+#psCode { display: block; width: 100%; height: 160px; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+#psCode[hidden] { display: none; }
+
+/* Maßstäbe */
+#scaleForm > label { display: block; font-size: 14px; font-weight: bold; margin: 14px 0; color: #0f172a; }
+.scale-field { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-weight: normal; }
+.scale-field input { width: 120px; }
+.scale-note { font-size: 12px; color: #64748b; line-height: 1.45; }
+#scalePreview { font-size: 13px; color: #2563eb; font-weight: bold; }
+
+/* Versionshistorie */
+#historyDialog { max-width: min(90vw, 600px); }
+#historyDialog dl { margin: 0; }
+#historyDialog dt { font-weight: bold; color: #2563eb; margin-top: 12px; }
+#historyDialog dd { margin: 2px 0 8px; line-height: 1.45; }
+
+#freeBodyLength { width: 90px; }
+#sectionDialog input:not([type=checkbox]) { width: 110px; }
 
 /* ─── Vollbild ────────────────────────────────────────────── */
 :fullscreen { background: #0f172a; }
