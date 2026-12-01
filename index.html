@@ -263,7 +263,67 @@
 
 <dialog id="scaleDialog"><h2>Maßstabseinstellungen</h2><p>Die Maßstäbe gelten für das gesamte Projekt. Ein Rasterkästchen entspricht 20 Zeichnungseinheiten.</p><form id="scaleForm"><label>Kraftmaßstab <span class="scale-field"><input id="draftForceScale" type="number" min="0.01" step="any" required> N/Kästchen</span></label><label>Längenmaßstab <span class="scale-field"><input id="draftLengthScale" type="number" min="0.000000001" step="any" required><select id="draftLengthUnit"><option>mm</option><option>cm</option><option>m</option></select>/Kästchen</span></label><p id="scalePreview"></p><p class="scale-note">Einheitenwechsel rechnet den Längenmaßstab um. Eine Änderung des Zahlenwerts verändert den Maßstab, nicht die geometrischen Abmessungen auf der Zeichenfläche. Kraftpfeile werden entsprechend neu skaliert.</p><div class="dialog-buttons"><button type="button" id="scaleCancel">Abbrechen</button><button type="submit" class="btn-primary">Übernehmen</button></div></form><div hidden><label>Kraftmaßstab: <input id="forceScale" type="number" min="0.01" step="any" value="50" style="width:75px"> N/Kästchen</label><label>Längenmaßstab: <input id="lengthScale" type="number" min="0.000000001" step="any" value="0.5" style="width:75px"> <select id="lengthUnit"><option>mm</option><option>cm</option><option selected>m</option></select>/Kästchen</label></div></dialog>
 
-<dialog id="helpDialog"><h2>Bedienung und Tastenkürzel</h2><p>Symbol anklicken oder auf die Zeichenfläche ziehen.</p><p>Strg + Klick: Mehrfachauswahl<br>Alt + Klick: Einzelelement einer Gruppe<br>Strg + Z / Y: Rückgängig / Wiederholen<br>Entf: Löschen<br>Esc: Abbrechen<br>Mausrad: Zoom<br>Mittlere Maustaste: Ansicht verschieben</p><button id="helpClose">Schließen</button></dialog>
+<dialog id="helpDialog" aria-labelledby="help-title">
+  <div id="help-head">
+    <h2 id="help-title">Hilfe &amp; Bedienung</h2>
+    <button id="helpClose" type="button" title="Schließen (Esc)">✕</button>
+  </div>
+  <div id="help-body">
+    <section>
+      <h3>Symbole platzieren</h3>
+      <ul>
+        <li>Symbol in der linken Leiste <b>anklicken</b> und auf der Zeichenfläche platzieren – oder direkt auf die Fläche <b>ziehen</b>.</li>
+        <li>Fachwerkstab, Seil, Streckenlast und Bemaßung: <b>Anfangs- und Endpunkt</b> nacheinander anklicken. <kbd>Alt</kbd> setzt freie Punkte ohne Fang.</li>
+        <li>Lager, Kräfte und Knoten rasten an Balken ein und bewegen sich mit. Lösen über die Eigenschaften.</li>
+        <li>Freies Polygon: Eckpunkte anklicken, <b>Doppelklick</b> oder <kbd>Enter</kbd> beendet.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Auswählen &amp; Bearbeiten</h3>
+      <ul>
+        <li><b>Mehrfachauswahl:</b> <kbd>Strg/⌘</kbd>+Klick oder Auswahlrahmen. Rahmen von links nach rechts erfasst vollständig enthaltene, von rechts nach links berührte Elemente.</li>
+        <li><kbd>Alt</kbd>+Klick wählt ein einzelnes Element innerhalb einer Gruppe.</li>
+        <li><b>Drehen:</b> am Drehgriff ziehen, mit <kbd>Shift</kbd> in 15°-Schritten.</li>
+        <li><b>Kraft entlang der Wirkungslinie verschieben:</b> <kbd>Shift</kbd> gedrückt halten und den Kraftpfeil ziehen.</li>
+        <li>Position, Winkel, Beträge und Beschriftung exakt in den <b>Eigenschaften</b> rechts. <code>F_1</code> oder <code>F_{Ax}</code> erzeugt einen Index.</li>
+        <li>Rückgängig <kbd>Strg/⌘</kbd>+<kbd>Z</kbd> · Wiederholen <kbd>Strg/⌘</kbd>+<kbd>Y</kbd> · Löschen <kbd>Entf</kbd> oder der rote 🗑-Knopf · Abbrechen <kbd>Esc</kbd></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Ansicht</h3>
+      <ul>
+        <li><b>Zoom</b> mit dem Mausrad, Ansicht verschieben mit der mittleren Maustaste. „Gesamtansicht“ zeigt die ganze Zeichnung.</li>
+        <li>Raster, Rasterfang und Bauteilfang unten in der linken Leiste; Fangpunkte unter <b>Ansicht</b>.</li>
+        <li>Seitenleisten über ☰ bzw. „Eigenschaften“ ein- und ausblenden, Breite am Trennbalken ziehen (Doppelklick = Standardbreite).</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Maßstäbe &amp; Zeichnungsseiten</h3>
+      <ul>
+        <li>Ein Rasterkästchen = 20 Zeichnungseinheiten. Kraftmaßstab (N/Kästchen) und Längenmaßstab (mm/cm/m pro Kästchen) über „Maßstäbe …“ in der linken Leiste.</li>
+        <li>Register unter der Zeichenfläche: Seiten anlegen, umbenennen, kopieren, verschieben, löschen. Jede Seite hat eigene Maßstäbe.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Freischnitt</h3>
+      <ul>
+        <li><b>Gesamtsystem freischneiden:</b> Lager werden durch unbekannte (blaue) Reaktionen ersetzt, die Kopie entsteht rechts neben dem Original.</li>
+        <li><b>Teilkörper:</b> Balken auswählen, dann „Ausgewählte Teilkörper freischneiden …“. Stäbe und Seile an der Schnittgrenze werden zu Zugkräften.</li>
+        <li><b>Balkenschnitt (N, Q, M)</b>, <b>Kräftezerlegung</b>, <b>Resultierende</b> von Strecken- und Flächenlasten ebenfalls im Menü „Freischnitt“.</li>
+        <li>TM-Draw ist ein Zeichenwerkzeug, kein Statikrechner: Beträge der Reaktionen werden nicht berechnet.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Speichern &amp; Export</h3>
+      <ul>
+        <li>Speichern/Öffnen als JSON-Datei mit allen Seiten, Gruppen, Verbindungen und Maßstäben.</li>
+        <li>Die automatische Zwischenspeicherung legt eine Wiederherstellungskopie im Browser an – sie ersetzt keine gespeicherte Datei.</li>
+        <li>Export als SVG, PNG, PDF (auch alle Seiten in einem PDF) oder PSTricks-Code für LaTeX.</li>
+        <li>Ausführliche Anleitung: <b>Hilfe › PDF-Bedienungsanleitung öffnen</b>.</li>
+      </ul>
+    </section>
+  </div>
+</dialog>
 
 <dialog id="historyDialog"><h2>Versionshistorie</h2><dl><dt>2.1.6</dt><dd>Kräfte auch innerhalb von Gruppen entlang ihrer Wirkungslinie verschieben.</dd><dt>2.1.5</dt><dd>Einheitliche x/y-Indizes bei der Kräftezerlegung.</dd><dt>2.1.4</dt><dd>Lagerreaktionen mit Lagerbuchstaben und x/y-Indizes.</dd><dt>2.1.3</dt><dd>Vereinfachte Balkendarstellung im Freischnitt.</dd><dt>2.1.2</dt><dd>Linear veränderliche Flächenlasten mit verschobenem Schwerpunkt.</dd><dt>2.1.1</dt><dd>Flächenlasten in Resultierende oder Streckenlasten umrechnen.</dd><dt>2.1.0</dt><dd>Gleichmäßige Flächenlast auf rechteckiger Fläche in Schrägprojektion.</dd><dt>2.0.1</dt><dd>Beschriftungen gruppierter Kräfte und Bemaßungen wieder einzeln verschiebbar.</dd><dt>2.0.0</dt><dd>Mehrseitiger PDF-Export und Abschluss des vereinbarten Funktionsumfangs.</dd><dt>1.4.0</dt><dd>Mehrere Zeichnungsseiten mit eigenen Maßstäben und gemeinsamer Projektdatei.</dd><dt>1.3.1</dt><dd>Objekte sperren und entsperren, inklusive Schutz abhängiger Verbindungen.</dd><dt>1.3.0</dt><dd>Objektliste mit Suche, Filter und synchronisierter Auswahl.</dd><dt>1.2.5</dt><dd>Resultierende linearer Streckenlasten mit Flächenschwerpunkt.</dd><dt>1.2.4</dt><dd>Automatische Kräftezerlegung und eigenständiger Zerlegungsbefehl.</dd><dt>1.2.3</dt><dd>Balkenschnitt mit N, Q und M an beiden Schnittufern.</dd><dt>1.2.2</dt><dd>Gelenk-, Stab- und Seilkräfte an Schnittstellen ausgewählter Teilkörper.</dd><dt>1.2.1</dt><dd>Freischnitt ausgewählter Teilkörper mit zugeordneten Lasten und Lagern.</dd><dt>1.2.0.1</dt><dd>Lagerkraftbezeichnungen F_{AH}, F_{AV}, F_{B}.</dd><dt>1.2.0</dt><dd>Automatischer Freischnitt einfacher Gesamtsysteme.</dd><dt>1.0.2</dt><dd>Neues Projekt, lokale Wiederherstellung und Sicherheitsabfragen.</dd><dt>1.0.1</dt><dd>PDF-Bedienungsanleitung im Hilfemenü, Versionshistorie und aktualisierte Dokumentation.</dd><dt>1.0.0</dt><dd>Erste Produktivversion auf Grundlage von 0.9.6.</dd><dt>0.9.6</dt><dd>Responsive Symbolkacheln, Textumbruch und Tooltips.</dd><dt>0.9.5</dt><dd>Vollbild und lokal gespeicherte Oberflächeneinstellungen.</dd><dt>0.9.4 / 0.9.4.1</dt><dd>Flexible Seitenleisten und dynamische Rasterfläche.</dd><dt>0.9.1–0.9.3</dt><dd>Symbolkategorien, Eigenschaften und Maßstabsdialog.</dd><dt>0.9.0</dt><dd>Menü-, Werkzeug- und Statusleiste.</dd><dt>0.7.0–0.7.1</dt><dd>Ausrichten, Verteilen und Spiegeln.</dd><dt>0.6.0–0.6.6</dt><dd>SVG, PNG, PDF und PSTricks.</dd><dt>0.5.x</dt><dd>Geometrie, Gruppen, Zeichenreihenfolge und Auswahlrahmen.</dd><dt>0.4.x</dt><dd>Momente, Streckenlasten, Bemaßungen, Knoten, Achsen, Wirkungslinien, Seile und Rollen.</dd><dt>0.1–0.3.x</dt><dd>Grundeditor, Kräfte, Lager, Maßstäbe, Fangfunktionen, Auswahl und Verlauf.</dd></dl><p>Zurückgestellt: Ebenen, Sichtbarkeit, Formatpinsel, eigene Symbolbibliothek, Aufgabenvorlagen und Übungsmodus.</p><div class="dialog-buttons"><button id="historyClose" type="button" class="btn-primary">Schließen</button></div></dialog>
 
