@@ -92,6 +92,8 @@ input, select, textarea { font: inherit; }
 body.resizing-panels { cursor: col-resize; user-select: none; }
 
 /* ─── Seitenleiste (dunkel) ───────────────────────────────── */
+#workspace > #leftPanel { overflow: hidden; }
+
 #leftPanel {
   background: #0f172a;
   color: #f8fafc;
@@ -143,9 +145,13 @@ body.resizing-panels { cursor: col-resize; user-select: none; }
 }
 
 /* ─── Palette ─────────────────────────────────────────────── */
+/* Nur die Symbolliste scrollt; Einstellungen und Hilfe bleiben unten sichtbar. */
 #palette {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 80px;
+  overflow-y: auto;
   padding: 0 8px 4px;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Kategorien: aufklappbare Überschriften im Stil der Section-Labels */
@@ -310,6 +316,8 @@ body.resizing-panels { cursor: col-resize; user-select: none; }
 
 /* ─── Mitte ───────────────────────────────────────────────── */
 #main {
+  grid-column: 3;       /* feste Spalte, auch wenn die Seitenleisten als Overlay aus dem Grid fallen */
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -840,6 +848,74 @@ kbd {
 
 #freeBodyLength { width: 90px; }
 #sectionDialog input:not([type=checkbox]) { width: 110px; }
+
+/* ─── Responsive: iPad / kleine Screens (wie im PAP-Editor) ─ */
+/* Seitenleisten werden zu einschiebbaren Overlays, die Menüleiste
+   klappt hinter ⋮ auf. Sichtbarkeit steuert weiterhin interface.js
+   über .left-hidden/.right-hidden. */
+@media (max-width: 800px) {
+  #workspace,
+  #workspace.left-hidden,
+  #workspace.right-hidden,
+  #workspace.left-hidden.right-hidden { grid-template-columns: 0 0 minmax(0, 1fr) 0 0; }
+
+  #leftSplitter, #rightSplitter { display: none; }
+
+  #leftPanel, #rightPanel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+  }
+
+  #leftPanel  { left: 0;  width: min(280px, 85vw); }
+  #rightPanel { right: 0; width: min(300px, 90vw); }
+
+  #menu-toggle { display: block; }
+
+  #menubar {
+    display: none;
+    flex-basis: auto;
+    position: fixed;
+    top: 42px;
+    right: 8px;
+    z-index: 101;
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  #menubar.open { display: flex; }
+
+  #menubar.open ~ #menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: transparent;
+  }
+
+  .btn-menu, .app-menu > summary { display: block; text-align: left; padding: 10px 12px; font-size: 13px; }
+  .btn-group { display: flex; }
+  .btn-group .btn-menu { flex: 1; text-align: center; }
+
+  /* Aufgeklappte Menüs fließen im Dropdown mit statt zu schweben */
+  .menu-panel { position: static; min-width: 0; margin-top: 4px; box-shadow: none; }
+  .menu-panel button, .menu-panel label { white-space: normal; }
+
+  #btn-delete-label { display: none; }
+  #saveStatus { display: none; }
+  #status { font-size: 13px; }
+  .view-controls { margin-left: 0; }
+}
 
 /* ─── Vollbild ────────────────────────────────────────────── */
 :fullscreen { background: #0f172a; }
