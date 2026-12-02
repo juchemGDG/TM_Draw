@@ -203,3 +203,58 @@ document.addEventListener("keydown",ev=>{
   document.getElementById("zoomOut").onclick=()=>zoomCenter(1.25);
   document.getElementById("zoomIn").onclick=()=>zoomCenter(0.8);
 })();
+
+/* Touch: Symbol aus der Leiste auf die Zeichenfläche ziehen.
+   Das Browser-Drag-and-drop von editor.js funktioniert mit dem Finger
+   nicht zuverlässig. Senkrecht wischen scrollt weiter die Leiste
+   (touch-action: pan-y), waagerecht ziehen nimmt das Symbol mit.
+   Abgelegt wird über add() aus editor.js – wie beim Drop mit der Maus. */
+(()=>{
+  const pal=document.getElementById("palette");
+  const narrow=()=>window.matchMedia("(max-width: 800px)").matches;
+  let start=null,ghost=null,swallowClick=false;
+
+  // Symboltyp eines Knopfes über sein dragstart-Ereignis erfragen
+  function typeOf(btn){
+    try{const dt=new DataTransfer();btn.dispatchEvent(new DragEvent("dragstart",{dataTransfer:dt}));return dt.getData("text/plain")}
+    catch{return ""}
+  }
+
+  function finish(){ghost?.remove();ghost=null;start=null}
+
+  pal.addEventListener("pointerdown",ev=>{
+    const btn=ev.target.closest(".palette-items button[draggable=true]");
+    if(ev.pointerType!=="touch"||!btn)return;
+    start={x:ev.clientX,y:ev.clientY,btn,id:ev.pointerId};
+  });
+
+  window.addEventListener("pointermove",ev=>{
+    if(!start||ev.pointerId!==start.id)return;
+    const dx=ev.clientX-start.x,dy=ev.clientY-start.y;
+    if(!ghost){
+      if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy))return;   // noch kein waagerechtes Ziehen
+      ghost=document.createElement("div");
+      ghost.className="palette-ghost";
+      ghost.append(start.btn.querySelector("svg").cloneNode(true));
+      document.body.append(ghost);
+      if(narrow()){const box=document.getElementById("showLeft");box.checked=false;box.dispatchEvent(new Event("change"))}
+    }
+    ghost.style.left=ev.clientX+"px";
+    ghost.style.top=ev.clientY+"px";
+  });
+
+  window.addEventListener("pointerup",ev=>{
+    if(!start||ev.pointerId!==start.id)return;
+    if(ghost){
+      // ein direkt folgender Klick soll kein Werkzeug aktivieren (nicht jeder Browser schickt einen)
+      swallowClick=true;setTimeout(()=>{swallowClick=false},400);
+      const target=document.elementFromPoint(ev.clientX,ev.clientY);
+      const type=typeOf(start.btn);
+      if(type&&target?.closest("#canvas")){add(type,point(ev));checkpoint()}
+    }
+    finish();
+  });
+  window.addEventListener("pointercancel",finish);
+
+  pal.addEventListener("click",ev=>{if(swallowClick){swallowClick=false;ev.stopPropagation();ev.preventDefault()}},true);
+})();
