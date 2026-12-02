@@ -24,6 +24,9 @@ gestaltet. Ausführlich: `README.md`, `ANLEITUNG.md`.
   `.dialog-buttons`: erst „Abbrechen“, dann Hauptaktion mit `.btn-primary`.
 - Schmale Bildschirme (≤ 800 px): Seitenleisten als Overlay, Menüleiste hinter ⋮
   (Media-Query in style.css, Logik am Ende von interface.js).
+- **Versionsnummer** steht nur in `index.html` (Untertitel `#sidebar-subtitle` und
+  Versionshistorie-Dialog) sowie in `ANLEITUNG.md`, `VERSIONSHISTORIE.md` und
+  `RELEASE-x.y.z.md`. Die Statuszeile zeigt im Ruhezustand „Bereit“.
 - Nach Änderungen den Cache-Buster `?v=N` in `index.html` hochzählen.
 - Jeden Arbeitsschritt einzeln committen, damit die Anpassungen nachvollziehbar bleiben.
 
