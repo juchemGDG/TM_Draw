@@ -10,7 +10,7 @@ gestaltet. Ausführlich: `README.md`, `ANLEITUNG.md`.
 ## Konventionen
 
 - **Reines HTML/CSS/JavaScript, kein Build-Schritt, keine CDN.** Skripte als
-  `defer`-Skripte in der Reihenfolge symbols.js → editor.js → interface.js.
+  `defer`-Skripte in der Reihenfolge dialogs.js → symbols.js → editor.js → interface.js.
 - **Alle Oberflächentexte und Kommentare auf Deutsch.**
 - **`js/editor.js` und `js/symbols.js` gehören dem ursprünglichen Autor** und sind
   kompakt geschrieben. Nur ändern, wenn es nicht anders geht – sonst wird das
@@ -22,6 +22,9 @@ gestaltet. Ausführlich: `README.md`, `ANLEITUNG.md`.
 - **Gestaltung:** nur die Farben aus `pap.css` (Slate-Töne, Akzent `#2563eb`,
   Löschen `#dc2626`), Schrift Helvetica/Arial. Dialog-Knöpfe in
   `.dialog-buttons`: erst „Abbrechen“, dann Hauptaktion mit `.btn-primary`.
+- **Keine Browser-Dialoge** (`alert`/`confirm`/`prompt`): `alert` wird von `js/dialogs.js`
+  ersetzt; für Rückfragen `await askConfirm(text)`, für Eingaben `await askPrompt(text, vorgabe)`
+  (umgebende Funktion `async`).
 - Schmale Bildschirme (≤ 800 px): Seitenleisten als Overlay, Menüleiste hinter ⋮
   (Media-Query in style.css, Logik am Ende von interface.js).
 - **Versionsnummer** steht nur in `index.html` (Untertitel `#sidebar-subtitle` und

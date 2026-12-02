@@ -53,6 +53,7 @@ Ausführliche Bedienung: [ANLEITUNG.md](ANLEITUNG.md) und
 |---|---|
 | `index.html` | Oberfläche und alle Dialoge |
 | `css/style.css` | Gestaltung (Farben wie `pap.css` im PAP-Editor) |
+| `js/dialogs.js` | Hinweis-, Rückfrage- und Eingabedialoge im PAP-Stil |
 | `js/symbols.js` | Zeichnung der Symbole |
 | `js/editor.js` | Editor, Freischnitt, Export, Speichern |
 | `js/interface.js` | Menüs, Seitenleisten, Vollbild, Schmal-Modus |

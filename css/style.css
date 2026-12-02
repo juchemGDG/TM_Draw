@@ -782,6 +782,11 @@ dialog input[type=checkbox] { accent-color: #2563eb; margin: 0 6px 0 0; vertical
 .decomp-fields select { display: block; width: 100%; margin-top: 3px; background: #fff; }
 .decomp-fields input[type=checkbox] { width: auto !important; }
 
+/* Hinweis-/Rückfrage-/Eingabedialoge aus js/dialogs.js */
+.tm-dialog { max-width: min(90vw, 440px); }
+.tm-dialog-text { white-space: pre-wrap; font-size: 13px; color: #334155; max-height: 55vh; overflow-y: auto; }
+.tm-dialog input { width: 100%; }
+
 /* Export */
 #exportError { color: #b91c1c; }
 #exportSize { color: #2563eb; font-weight: bold; font-size: 12px; }
