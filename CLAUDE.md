@@ -36,9 +36,11 @@ gestaltet. Ausführlich: `README.md`, `ANLEITUNG.md`.
 ## Testen
 
 ```bash
-python3 -m http.server 8000   # http://localhost:8000
+python3 -m http.server 8000   # App starten: http://localhost:8000
+npm install                   # einmalig für die Tests
+npm test                      # alle Browsertests (Playwright, desktop + ipad)
 ```
 
-Kein automatisierter Test im Repository. Nach Oberflächenänderungen von Hand
-prüfen: Symbol platzieren, Freischnitt, Rückgängig, Seiten, Export, Speichern,
-Hilfe – am Desktop und in iPad-Breite (768 px).
+**Alle Tests müssen grün bleiben.** Neue Funktionen bekommen einen Test in
+`tests/` (siehe `tests/README.md`). Speichern über den Dateidialog und echtes
+Safari auf dem iPad von Hand prüfen.

@@ -32,6 +32,12 @@ lokalen Testserver:
 python3 -m http.server 8000   # dann http://localhost:8000
 ```
 
+## Tests
+
+```bash
+npm install && npm test   # Browsertests mit Playwright, siehe tests/README.md
+```
+
 ## Oberfläche (PAP-Stil)
 
 | Bereich | Inhalt |
