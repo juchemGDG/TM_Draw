@@ -37,3 +37,91 @@ document.addEventListener("keydown",ev=>{
   const del=document.getElementById("delete");
   if(!del.disabled)del.click();
 });
+
+/* Tastenkürzel wie im PAP-Editor (ergänzt die Kürzel aus editor.js):
+   Strg/⌘+A alles auswählen, Strg/⌘+C/X/V kopieren/ausschneiden/einfügen,
+   Strg/⌘+D duplizieren, Pfeiltasten verschieben (ein Rasterkästchen,
+   mit Shift eine Zeichnungseinheit).
+   Nutzt die globalen Variablen/Funktionen aus editor.js (elements,
+   selection, render, properties, checkpoint …). */
+(()=>{
+  const get=id=>document.getElementById(id);
+  let clipboard=[];   // tiefe Kopien der zuletzt kopierten Elemente
+
+  // Nur reagieren, wenn nicht getippt wird und kein Dialog offen ist
+  const busy=ev=>ev.target.closest("input,textarea,select,[contenteditable]")||document.querySelector("dialog[open]");
+
+  function selectAll(){
+    selection.clear();
+    for(const e of elements)selection.add(e.id);
+    selected=elements.at(-1)?.id||null;
+    render();properties();
+    get("status").textContent=elements.length+" Elemente ausgewählt";
+  }
+
+  function copySelection(){
+    clipboard=elements.filter(e=>selection.has(e.id)).map(e=>JSON.parse(JSON.stringify(e)));
+    if(clipboard.length)get("status").textContent=clipboard.length+" Element(e) kopiert";
+    return clipboard.length>0;
+  }
+
+  // Einfügen über die vorhandene Duplizieren-Funktion: fehlende Originale
+  // (gelöscht oder auf einer anderen Seite) werden kurz als Vorlage
+  // eingesetzt, dupliziert und wieder entfernt.
+  function paste(){
+    if(!clipboard.length)return;
+    const present=new Set(elements.map(e=>e.id));
+    const temps=clipboard.filter(e=>!present.has(e.id)).map(e=>JSON.parse(JSON.stringify(e)));
+    elements.push(...temps);
+    selection.clear();
+    for(const e of clipboard)selection.add(e.id);
+    get("duplicate").click();               // wählt danach die Kopien aus
+    const tempIds=new Set(temps.map(e=>e.id));
+    if(tempIds.size)for(let i=elements.length-1;i>=0;i--)if(tempIds.has(elements[i].id))elements.splice(i,1);
+    render();properties();checkpoint();
+    get("status").textContent=clipboard.length+" Element(e) eingefügt";
+  }
+
+  // Verschieben mit den Pfeiltasten – wie Ziehen mit der Maus
+  function nudge(dx,dy,fine){
+    if(!selection.size||!guardEdit())return;
+    const moving=new Set(selection);
+    const items=elements.filter(e=>moving.has(e.id));
+    if(items.length===1&&!items[0].anchors){
+      const e=items[0];
+      // Feine Schritte: Rasterfang kurz aus, sonst rundet moveElement zurück
+      const box=get("snap"),wasOn=box.checked;
+      if(fine)box.checked=false;
+      if(!e.forceRef)moveElement(e,{x:e.x+dx,y:e.y+dy});
+      box.checked=wasOn;
+    }else{
+      for(const item of items){
+        if(item.forceRef&&!moving.has(item.forceRef))delete item.forceRef;
+        if(item.link&&moving.has(item.link.beam))continue;   // folgt dem Balken
+        delete item.link;
+        if(item.anchors){item.anchors=item.anchors.map(a=>a.id&&moving.has(a.id)?a:{x:a.x+dx,y:a.y+dy});continue}
+        item.x+=dx;item.y+=dy;
+      }
+    }
+    render();properties();checkpoint();
+  }
+
+  const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+
+  document.addEventListener("keydown",ev=>{
+    if(busy(ev))return;
+    const mod=ev.ctrlKey||ev.metaKey,key=ev.key.toLowerCase();
+    if(mod&&!ev.altKey&&!ev.shiftKey){
+      if(key==="a"){ev.preventDefault();selectAll();return}
+      if(key==="c"){if(copySelection())ev.preventDefault();return}
+      if(key==="x"){if(copySelection()){ev.preventDefault();if(!get("delete").disabled)get("delete").click()}return}
+      if(key==="v"){if(clipboard.length){ev.preventDefault();paste()}return}
+      if(key==="d"){ev.preventDefault();if(!get("duplicate").disabled)get("duplicate").click();checkpoint();return}
+    }
+    if(arrows[ev.key]&&!mod&&!ev.altKey&&selection.size){
+      ev.preventDefault();
+      const step=ev.shiftKey||!get("snap").checked?1:20;   // 20 = ein Rasterkästchen
+      nudge(arrows[ev.key][0]*step,arrows[ev.key][1]*step,step===1);
+    }
+  });
+})();
