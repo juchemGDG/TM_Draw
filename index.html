@@ -10,7 +10,7 @@
   <!-- Cache-Buster: bei jedem Deploy hochzählen, sonst liefern Browser/Hosting alte Dateien aus -->
   <link rel="stylesheet" href="css/style.css?v=2201">
   <script defer src="js/symbols.js?v=2130"></script>
-  <script defer src="js/editor.js?v=2200"></script>
+  <script defer src="js/editor.js?v=2201"></script>
   <script defer src="js/interface.js?v=2201"></script>
 </head>
 <body>
@@ -106,7 +106,7 @@
             <button id="resetUi" type="button">Oberflächeneinstellungen zurücksetzen</button>
             <button type="button" data-command="fullscreenToggle">Vollbild</button>
             <hr>
-            <label title="Blaue Fangpunkte anzeigen, unabhängig vom Bauteilfang"><input id="showSnapPoints" type="checkbox" checked> Fangpunkte anzeigen</label>
+            <label title="Blaue Fangpunkte am ausgewählten Balken und beim Ziehen/Platzieren anzeigen, unabhängig vom Bauteilfang"><input id="showSnapPoints" type="checkbox" checked> Fangpunkte anzeigen</label>
           </div>
         </details>
         <details class="app-menu">
@@ -294,6 +294,7 @@
       <ul>
         <li><b>Zoom</b> mit dem Mausrad, Ansicht verschieben mit der mittleren Maustaste. „Gesamtansicht“ zeigt die ganze Zeichnung.</li>
         <li>Raster, Rasterfang und Bauteilfang unten in der linken Leiste; Fangpunkte unter <b>Ansicht</b>.</li>
+        <li>Die blauen <b>Fangpunkte</b> eines Balkens erscheinen nur, wenn er ausgewählt ist oder gerade ein Element gezogen bzw. platziert wird.</li>
         <li>Seitenleisten über ☰ bzw. „Eigenschaften“ ein- und ausblenden, Breite am Trennbalken ziehen (Doppelklick = Standardbreite).</li>
       </ul>
     </section>
