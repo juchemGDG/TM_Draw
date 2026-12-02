@@ -8,10 +8,10 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Cache-Buster: bei jedem Deploy hochzählen, sonst liefern Browser/Hosting alte Dateien aus -->
-  <link rel="stylesheet" href="css/style.css?v=2210">
+  <link rel="stylesheet" href="css/style.css?v=2212">
   <script defer src="js/symbols.js?v=2130"></script>
   <script defer src="js/editor.js?v=2210"></script>
-  <script defer src="js/interface.js?v=2211"></script>
+  <script defer src="js/interface.js?v=2212"></script>
 </head>
 <body>
 
@@ -185,7 +185,9 @@
         <button id="pageRight" type="button" title="Seite nach rechts">→</button>
         <button id="pageDelete" type="button" title="Seite löschen">Löschen</button>
         <span class="view-controls">
+          <button id="zoomOut" type="button" title="Verkleinern" aria-label="Verkleinern">−</button>
           <label>Zoom <input id="zoom" type="number" min="10" max="1000" value="100"> %</label>
+          <button id="zoomIn" type="button" title="Vergrößern" aria-label="Vergrößern">+</button>
           <button id="fit" title="Gesamte Zeichnung anzeigen">Gesamtansicht</button>
         </span>
       </div>
@@ -294,7 +296,8 @@
     <section>
       <h3>Ansicht</h3>
       <ul>
-        <li><b>Zoom</b> mit dem Mausrad, Ansicht verschieben mit der mittleren Maustaste. „Gesamtansicht“ zeigt die ganze Zeichnung.</li>
+        <li><b>Zoom</b> mit dem Mausrad oder den Knöpfen <b>−</b>/<b>+</b>, Ansicht verschieben mit der mittleren Maustaste. „Gesamtansicht“ zeigt die ganze Zeichnung.</li>
+        <li><b>iPad:</b> mit zwei Fingern verschieben, mit zwei Fingern auseinander/zusammen zoomen.</li>
         <li>Raster, Rasterfang und Bauteilfang unten in der linken Leiste; Fangpunkte unter <b>Ansicht</b>.</li>
         <li>Die blauen <b>Fangpunkte</b> eines Balkens erscheinen nur, wenn er ausgewählt ist oder gerade ein Element gezogen bzw. platziert wird.</li>
         <li>Seitenleisten über ☰ bzw. „Eigenschaften“ ein- und ausblenden, Breite am Trennbalken ziehen (Doppelklick = Standardbreite).</li>

@@ -125,3 +125,81 @@ document.addEventListener("keydown",ev=>{
     }
   });
 })();
+
+/* iPad/Touch: mit zwei Fingern verschieben und zoomen (Pinch).
+   Ein zweiter Finger startet die Geste; was der erste Finger kurz zuvor
+   ausgelöst hat (Symbol platziert, Element angefasst, Auswahlrahmen),
+   wird zurückgenommen. Die Ereignisse werden in der Capture-Phase am
+   Container abgefangen, bevor editor.js sie an der Zeichenfläche sieht.
+   Nutzt globale Funktionen aus editor.js: state, restorePageState,
+   view, zoomAt, point, render, properties. */
+(()=>{
+  const box=document.getElementById("canvas-container");
+  const touches=new Map();     // Finger-ID → letzte Bildschirmposition
+  let before=null;             // Zustand beim Aufsetzen des ersten Fingers
+  let gesture=null;            // läuft gerade eine Zwei-Finger-Geste?
+
+  const mid=()=>{const [a,b]=[...touches.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}};
+
+  function undoFirstFinger(){
+    if(marquee){marquee.node?.remove();marquee=null}
+    drag=null;pan=null;
+    if(state()!==before.state){
+      restoring=true;restorePageState(JSON.parse(before.state));restoring=false;
+      lastState=before.state;
+    }
+    dimDraft=before.dimDraft;polyDraft=before.polyDraft;
+    selection.clear();for(const id of before.selection)selection.add(id);
+    selected=before.selected;
+    // Werkzeug wieder aktivieren, falls der erste Finger es beendet hat
+    placing=before.placing;canvas.style.cursor=before.cursor;
+    for(const btn of palette.querySelectorAll("button"))btn.classList.toggle("active",btn===before.tool);
+    document.getElementById("status").textContent=before.status;
+    render();properties();
+  }
+
+  box.addEventListener("pointerdown",ev=>{
+    if(ev.pointerType!=="touch")return;
+    touches.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(touches.size===1&&!gesture){
+      before={state:state(),dimDraft:dimDraft&&JSON.parse(JSON.stringify(dimDraft)),polyDraft:JSON.parse(JSON.stringify(polyDraft)),selection:[...selection],selected,placing,tool:palette.querySelector("button.active"),status:document.getElementById("status").textContent,cursor:canvas.style.cursor};
+      return;   // erster Finger: normal an den Editor weitergeben
+    }
+    ev.stopPropagation();ev.preventDefault();
+    if(touches.size===2&&!gesture){
+      for(const id of touches.keys())if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);
+      if(before)undoFirstFinger();
+      gesture=mid();
+    }
+  },true);
+
+  box.addEventListener("pointermove",ev=>{
+    if(ev.pointerType!=="touch"||!touches.has(ev.pointerId))return;
+    touches.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(!gesture)return;
+    ev.stopPropagation();ev.preventDefault();
+    if(touches.size<2)return;
+    const now=mid(),v=canvas.viewBox.baseVal,s=canvas.getScreenCTM().a;
+    // Verschieben: Ansicht folgt der Fingermitte
+    view(v.x-(now.x-gesture.x)/s,v.y-(now.y-gesture.y)/s,v.width,v.height);
+    // Zoomen um die Fingermitte (Faktor > 1 = verkleinern, wie beim Mausrad)
+    if(gesture.d>10&&now.d>10)zoomAt(point({clientX:now.x,clientY:now.y}),gesture.d/now.d);
+    gesture=now;
+  },true);
+
+  for(const name of ["pointerup","pointercancel"])box.addEventListener(name,ev=>{
+    if(ev.pointerType!=="touch")return;
+    touches.delete(ev.pointerId);
+    if(!gesture)return;
+    ev.stopPropagation();
+    if(!touches.size){gesture=null;before=null}
+  },true);
+
+  // Safari: eigenes Seiten-Zoomen per Pinch unterbinden
+  document.addEventListener("gesturestart",ev=>ev.preventDefault());
+
+  // Zoom-Knöpfe neben dem Zoomfeld (Faktor wie beim Mausrad)
+  const zoomCenter=f=>{const v=canvas.viewBox.baseVal;zoomAt({x:v.x+v.width/2,y:v.y+v.height/2},f)};
+  document.getElementById("zoomOut").onclick=()=>zoomCenter(1.25);
+  document.getElementById("zoomIn").onclick=()=>zoomCenter(0.8);
+})();
