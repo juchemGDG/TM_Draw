@@ -1,5 +1,8 @@
 # Versionshistorie
 
+## 2.2.1
+Blaue Fangpunkte eines Balkens erscheinen nur noch, wenn er ausgewählt ist oder gerade ein Element gezogen bzw. platziert wird; fertige Zeichnungen und Freischnitte bleiben frei von Hilfspunkten. Exporte waren nicht betroffen.
+
 ## 2.2.0
 Neue Oberfläche im Stil des PAP-Editors: dunkle Seitenleiste mit Symbolkarten, Raster/Fang und Maßstäben, zweizeilige Topbar mit Statuszeile, Löschen-Knopf und Menüleiste, Dialoge und Hilfe wie in den Schwester-Apps, Footer mit Lizenz- und Datenschutzhinweisen, eigenes App-Icon. iPad und schmale Bildschirme: Seitenleisten als Overlays, Menüleiste hinter ⋮. Löschen auch mit der ⌫-Taste. MIT-Lizenz. Zeichen- und Freischnittlogik sowie Dateiformat unverändert.
 

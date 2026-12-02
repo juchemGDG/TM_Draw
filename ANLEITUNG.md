@@ -1,4 +1,4 @@
-# TM-Draw 2.2.0 – Bedienungsanleitung
+# TM-Draw 2.2.1 – Bedienungsanleitung
 
 Browserbasierter Zeichnungseditor für die Technische Mechanik. Online: https://kn-rbg.github.io/Programm_technische_Mechanik/
 
@@ -101,3 +101,6 @@ Umschalt-Taste vor dem Ziehen eines Kraftpfeils gedrückt halten. Der angeklickt
 
 ## Oberfläche im Stil des PAP-Editors (2.2.0)
 Die Oberfläche entspricht jetzt den Schwester-Apps PAP-, Mindmap- und IBD-Editor (siehe Abschnitt „Oberfläche“). Neu: dunkle Seitenleiste mit Symbolkarten, Raster/Fang und Maßstäbe unten in der Seitenleiste, Menüleiste mit Freischnitt als hervorgehobenem Menü, Dialoge mit einheitlicher Knopfzeile, Hilfe-Fenster „Hilfe & Bedienung“, Footer mit Lizenz- und Datenschutzhinweisen. Auf iPad und schmalen Bildschirmen werden die Seitenleisten zu Overlays, die Menüleiste öffnet sich über ⋮. Ausgewählte Elemente lassen sich auch mit ⌫ löschen. Zeichen- und Freischnittfunktionen sowie das Dateiformat sind unverändert.
+
+## Fangpunkte nur bei Bedarf (2.2.1)
+Blaue Fangpunkte eines Balkens erscheinen nur noch, wenn er ausgewählt ist oder gerade ein Element gezogen bzw. platziert wird; fertige Zeichnungen und Freischnitte bleiben frei von Hilfspunkten. Der Schalter Ansicht > Fangpunkte anzeigen blendet sie weiterhin ganz aus. Exporte enthalten keine Fangpunkte.
