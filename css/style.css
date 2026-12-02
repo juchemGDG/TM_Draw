@@ -235,6 +235,8 @@ body.resizing-panels { cursor: col-resize; user-select: none; }
 }
 
 .palette-ghost svg { width: 100%; height: 100%; }
+.palette-ghost[hidden] { display: none; }
+body.palette-dragging, body.palette-dragging * { cursor: grabbing !important; user-select: none; }
 
 #palette .palette-items button:last-child { margin-bottom: 0; }
 #palette .palette-items button:hover { background: #2d3f55; border-color: #475569; }

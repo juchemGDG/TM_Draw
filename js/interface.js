@@ -204,15 +204,22 @@ document.addEventListener("keydown",ev=>{
   document.getElementById("zoomIn").onclick=()=>zoomCenter(0.8);
 })();
 
-/* Touch: Symbol aus der Leiste auf die Zeichenfläche ziehen.
-   Das Browser-Drag-and-drop von editor.js funktioniert mit dem Finger
-   nicht zuverlässig. Senkrecht wischen scrollt weiter die Leiste
-   (touch-action: pan-y), waagerecht ziehen nimmt das Symbol mit.
-   Abgelegt wird über add() aus editor.js – wie beim Drop mit der Maus. */
+/* Symbol aus der Leiste auf die Zeichenfläche ziehen – mit Maus und Finger.
+   Sobald der Zeiger über der Zeichenfläche ist, erscheint das echte Bauteil
+   und folgt ihm (inkl. Einrasten am Balken, Fangpunkte sichtbar). Außerhalb
+   der Fläche zeigt eine kleine Vorschau das Symbol; dort loslassen oder Esc
+   bricht ab. Ersetzt das Browser-Drag-and-drop von editor.js, das nur ein
+   Bild des Knopfes zeigt und mit dem Finger nicht zuverlässig funktioniert.
+   Finger: senkrecht wischen scrollt weiter die Leiste (touch-action: pan-y),
+   waagerecht ziehen nimmt das Symbol mit.
+   Nutzt aus editor.js: add, moveElement, point, select, render, checkpoint. */
 (()=>{
   const pal=document.getElementById("palette");
   const narrow=()=>window.matchMedia("(max-width: 800px)").matches;
-  let start=null,ghost=null,swallowClick=false;
+  let start=null;          // Zeiger gedrückt auf einem Symbol
+  let item=null;           // gerade mitgezogenes Bauteil auf der Zeichenfläche
+  let ghost=null;          // Vorschau außerhalb der Zeichenfläche
+  let swallowClick=false;
 
   // Symboltyp eines Knopfes über sein dragstart-Ereignis erfragen
   function typeOf(btn){
@@ -220,41 +227,81 @@ document.addEventListener("keydown",ev=>{
     catch{return ""}
   }
 
-  function finish(){ghost?.remove();ghost=null;start=null}
+  // echtes Browser-Drag-and-drop abschalten (künstliche Ereignisse aus typeOf erlauben)
+  pal.addEventListener("dragstart",ev=>{if(ev.isTrusted)ev.preventDefault()},true);
 
-  pal.addEventListener("pointerdown",ev=>{
-    const btn=ev.target.closest(".palette-items button[draggable=true]");
-    if(ev.pointerType!=="touch"||!btn)return;
-    start={x:ev.clientX,y:ev.clientY,btn,id:ev.pointerId};
-  });
-
-  window.addEventListener("pointermove",ev=>{
-    if(!start||ev.pointerId!==start.id)return;
-    const dx=ev.clientX-start.x,dy=ev.clientY-start.y;
+  function showGhost(ev){
     if(!ghost){
-      if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy))return;   // noch kein waagerechtes Ziehen
       ghost=document.createElement("div");
       ghost.className="palette-ghost";
       ghost.append(start.btn.querySelector("svg").cloneNode(true));
       document.body.append(ghost);
-      if(narrow()){const box=document.getElementById("showLeft");box.checked=false;box.dispatchEvent(new Event("change"))}
     }
+    ghost.hidden=false;
     ghost.style.left=ev.clientX+"px";
     ghost.style.top=ev.clientY+"px";
+  }
+
+  function removeItem(){
+    const i=elements.findIndex(e=>e.id===item);
+    if(i>=0)elements.splice(i,1);
+    item=null;
+    select(null);
+  }
+
+  function finish(){
+    ghost?.remove();ghost=null;
+    placing=null;
+    for(const b of pal.querySelectorAll("button"))b.classList.remove("active");
+    document.body.classList.remove("palette-dragging");
+    start=null;
+    render();
+  }
+
+  pal.addEventListener("pointerdown",ev=>{
+    const btn=ev.target.closest(".palette-items button[draggable=true]");
+    if(!btn||ev.button!==0)return;
+    start={x:ev.clientX,y:ev.clientY,btn,id:ev.pointerId,touch:ev.pointerType==="touch",moving:false};
+  });
+
+  window.addEventListener("pointermove",ev=>{
+    if(!start||ev.pointerId!==start.id)return;
+    if(!start.moving){
+      const dx=ev.clientX-start.x,dy=ev.clientY-start.y;
+      if(start.touch?(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)):Math.hypot(dx,dy)<5)return;
+      start.moving=true;
+      start.type=typeOf(start.btn);
+      if(!start.type){start=null;return}
+      placing=start.type;                       // zeigt die Fangpunkte aller Balken
+      document.body.classList.add("palette-dragging");
+      if(narrow()){const box=document.getElementById("showLeft");box.checked=false;box.dispatchEvent(new Event("change"))}
+    }
+    const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest("#canvas");
+    if(over){
+      if(ghost)ghost.hidden=true;
+      const e=item&&elements.find(n=>n.id===item);
+      if(e){moveElement(e,point(ev));render();properties()}
+      else{add(start.type,point(ev));item=elements.at(-1)?.id;placing=start.type;render()}
+    }else{
+      if(item)removeItem();
+      showGhost(ev);
+    }
   });
 
   window.addEventListener("pointerup",ev=>{
     if(!start||ev.pointerId!==start.id)return;
-    if(ghost){
+    if(start.moving){
       // ein direkt folgender Klick soll kein Werkzeug aktivieren (nicht jeder Browser schickt einen)
       swallowClick=true;setTimeout(()=>{swallowClick=false},400);
-      const target=document.elementFromPoint(ev.clientX,ev.clientY);
-      const type=typeOf(start.btn);
-      if(type&&target?.closest("#canvas")){add(type,point(ev));checkpoint()}
-    }
-    finish();
+      const keep=item;item=null;
+      finish();
+      if(keep){select(keep);checkpoint()}
+    }else start=null;
   });
-  window.addEventListener("pointercancel",finish);
+
+  const cancel=()=>{if(start?.moving){if(item)removeItem();finish()}else start=null};
+  window.addEventListener("pointercancel",cancel);
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&start?.moving)cancel()},true);
 
   pal.addEventListener("click",ev=>{if(swallowClick){swallowClick=false;ev.stopPropagation();ev.preventDefault()}},true);
 })();

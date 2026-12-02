@@ -129,3 +129,70 @@ test.describe('Eigene Dialoge statt Browser-Meldungen', () => {
     await expect.poll(() => count(page)).toBe(2);
   });
 });
+
+test.describe('Symbol mit der Maus aus der Leiste ziehen', () => {
+  // Maus auf einem Symbol drücken und schrittweise bewegen
+  async function grab(page, label) {
+    const b = await page.locator(`#palette .palette-items button:has-text("${label}")`).boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    return b;
+  }
+  const linked = page => page.evaluate(() => elements.filter(e => e.type === 'fixed').map(e => !!e.link));
+
+  test('echtes Bauteil folgt dem Zeiger und rastet am Balken ein', async ({ page }) => {
+    const { errors } = await open(page);
+    await place(page, 'Balken', 700, 400);
+    await deselect(page);
+    // Unterkante am Balkenanfang in Bildschirmkoordinaten
+    const target = await page.evaluate(() => {
+      const b = elements.find(e => e.type === 'beam'), p = beamPoint(b, 0, 1), m = canvas.getScreenCTM();
+      return { x: m.a * p.x + m.e, y: m.d * p.y + m.f };
+    });
+    await grab(page, 'Festlager');
+    await page.mouse.move(600, 600, { steps: 8 });
+    expect(await count(page)).toBe(2);                         // Bauteil schon während des Ziehens da
+    await expect(page.locator('.palette-ghost')).toBeHidden();  // keine Bildvorschau über der Fläche
+    await page.mouse.move(target.x + 3, target.y + 2, { steps: 5 });
+    expect(await snapDots(page)).toBe(15);                     // Fangpunkte beim Ziehen sichtbar
+    expect(await linked(page)).toEqual([true]);                // am Balken eingerastet
+    await page.mouse.up();
+    expect(await count(page)).toBe(2);
+    expect(await page.evaluate(() => placing)).toBeNull();
+    expect(await snapDots(page)).toBe(0);                      // nach dem Ablegen wieder ausgeblendet
+    expect(errors).toEqual([]);
+  });
+
+  test('zurück aus der Fläche ziehen oder Esc bricht ab', async ({ page }) => {
+    await open(page);
+    const b = await grab(page, 'Einzelkraft');
+    await page.mouse.move(700, 400, { steps: 8 });
+    expect(await count(page)).toBe(1);
+    await page.mouse.move(b.x + 20, b.y + 10, { steps: 8 });  // zurück über die Leiste
+    expect(await count(page)).toBe(0);
+    await expect(page.locator('.palette-ghost')).toBeVisible();
+    await page.mouse.up();
+    expect(await count(page)).toBe(0);
+    expect(await page.evaluate(() => placing)).toBeNull();     // kein Werkzeug versehentlich aktiv
+
+    await grab(page, 'Einzelkraft');
+    await page.mouse.move(700, 400, { steps: 8 });
+    expect(await count(page)).toBe(1);
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    expect(await count(page)).toBe(0);
+  });
+
+  test('Antippen/Klicken aktiviert weiterhin das Werkzeug, Rückgängig nach Ablegen', async ({ page }) => {
+    await open(page);
+    await page.click('#palette .palette-items button:has-text("Loslager")');
+    expect(await page.evaluate(() => placing)).toBe('roller');
+    await page.keyboard.press('Escape');
+    await grab(page, 'Loslager');
+    await page.mouse.move(700, 400, { steps: 8 });
+    await page.mouse.up();
+    expect(await count(page)).toBe(1);
+    await page.click('#undo');
+    expect(await count(page)).toBe(0);
+  });
+});
