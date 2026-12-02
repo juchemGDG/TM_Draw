@@ -1,5 +1,8 @@
 # Versionshistorie
 
+## 2.3.0
+Bedienung wie in den Schwester-Apps und auf dem iPad: Tastenkürzel (Strg/⌘+A, C, X, V, D, Pfeiltasten), Zwei-Finger-Verschieben und Pinch-Zoom, Zoom-Knöpfe, Symbole per Finger aus der Leiste ziehen, beim Hineinziehen erscheint sofort das echte Bauteil, eigene Dialoge statt Browser-Meldungen, Statuszeile „Bereit“, neue PDF-Anleitung. Automatische Browsertests (Playwright). Dateiformat unverändert.
+
 ## 2.2.1
 Blaue Fangpunkte eines Balkens erscheinen nur noch, wenn er ausgewählt ist oder gerade ein Element gezogen bzw. platziert wird; fertige Zeichnungen und Freischnitte bleiben frei von Hilfspunkten. Exporte waren nicht betroffen.
 
