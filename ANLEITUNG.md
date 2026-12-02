@@ -1,6 +1,6 @@
 # TM-Draw 2.2.1 – Bedienungsanleitung
 
-Browserbasierter Zeichnungseditor für die Technische Mechanik. Online: https://kn-rbg.github.io/Programm_technische_Mechanik/
+Browserbasierter Zeichnungseditor für die Technische Mechanik. Online: https://juchemgdg.github.io/TM_Draw/ (ursprüngliche Version von KN-RBG: https://kn-rbg.github.io/Programm_technische_Mechanik/)
 
 ## Start und Offline-Nutzung
 Repository als ZIP herunterladen, vollständig entpacken und index.html öffnen. Die Ordner css und js müssen erhalten bleiben. Kein Server und keine Installation erforderlich. Browserabhängige Speicher- und Vollbildfunktionen können lokal eingeschränkt sein.

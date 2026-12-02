@@ -30,6 +30,8 @@ gestaltet. Ausführlich: `README.md`, `ANLEITUNG.md`.
 - **Versionsnummer** steht nur in `index.html` (Untertitel `#sidebar-subtitle` und
   Versionshistorie-Dialog) sowie in `ANLEITUNG.md`, `VERSIONSHISTORIE.md` und
   `RELEASE-x.y.z.md`. Die Statuszeile zeigt im Ruhezustand „Bereit“.
+- **PDF-Anleitung** nicht von Hand bearbeiten: `ANLEITUNG.md` ändern, dann
+  `node tools/make_manual.js` (braucht `npm install`).
 - Nach Änderungen den Cache-Buster `?v=N` in `index.html` hochzählen.
 - Jeden Arbeitsschritt einzeln committen, damit die Anpassungen nachvollziehbar bleiben.
 

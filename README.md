@@ -63,4 +63,5 @@ Ausführliche Bedienung: [ANLEITUNG.md](ANLEITUNG.md) und
 | `js/symbols.js` | Zeichnung der Symbole |
 | `js/editor.js` | Editor, Freischnitt, Export, Speichern |
 | `js/interface.js` | Menüs, Seitenleisten, Vollbild, Schmal-Modus |
+| `tools/make_manual.js` | erzeugt `TM-Draw_Kurzanleitung.pdf` aus `ANLEITUNG.md` (`node tools/make_manual.js`) |
 | `favicon.svg` | App-Icon (Quelle für `favicon-32.png`, `apple-touch-icon.png`) |
