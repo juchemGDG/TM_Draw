@@ -28,6 +28,7 @@ und **ipad** (1180 × 820 mit Touch-Ereignissen).
 |---|---|
 | `basis.spec.js` | Oberfläche lädt, Platzieren, Freischnitt, Rückgängig, Seiten, SVG-Export ohne Fangpunkte, Löschen mit Entf/⌫, Hilfe, schmaler Bildschirm |
 | `bedienung.spec.js` | Tastenkürzel, Fangpunkte nur bei Bedarf, eigene Dialoge, Wiederherstellung beim Start |
+| `upstream.spec.js` | Neuerungen aus upstream 2.1.7–2.1.18: Bezeichnung „Linienlast“, maßstabsgetreuer Export, Objektfarbe |
 | `ipad.spec.js` | Zwei-Finger-Verschieben und Pinch-Zoom, Zoom-Knöpfe, Symbol mit dem Finger aus der Leiste ziehen |
 | `helpers.js` | gemeinsame Hilfsfunktionen |
 
