@@ -1,5 +1,8 @@
 # Versionshistorie
 
+## 2.1.18
+Frei gezeichnete Fachwerkstäbe ohne Objektbezug werden automatisch in freie Geometrie (Position, Drehwinkel, Länge) umgewandelt; dies gilt auch für bestehende Projekte. Mit einem Bauteil verankerte Stäbe behalten ihre dynamischen Bezugspunkte. Über Eigenschaften > Verbindungen > Bezugspunkte lösen können auch diese frei bearbeitet werden. Die Stabenden können jederzeit neu gewählt werden.
+
 ## 2.1.17
 Einheitliche Bezeichnung „Linienlast“ statt „Streckenlast“ in der Benutzeroberfläche und Markdown-Dokumentation. Interne Objekttypen, Berechnungen und Projektdateiformat bleiben unverändert.
 
