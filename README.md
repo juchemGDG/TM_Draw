@@ -1,7 +1,7 @@
 # TM-Draw – Technische Mechanik
 
 Browserbasierter Zeichnungseditor für die Technische Mechanik: Balken, Lager,
-Kräfte, Strecken- und Flächenlasten, Seile, Bemaßungen – mit automatischem
+Kräfte, Linien- und Flächenlasten, Seile, Bemaßungen – mit automatischem
 Freischnitt, Balkenschnitt (N, Q, M), Kräftezerlegung und Export als SVG, PNG,
 PDF oder PSTricks.
 
