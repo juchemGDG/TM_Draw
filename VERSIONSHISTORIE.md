@@ -1,5 +1,8 @@
 # Versionshistorie
 
+## 2.4.0
+Neuerungen aus TM-Draw 2.1.7–2.1.18 von KN-RBG übernommen: Fangpunkte an Flächenlasten und an den Enden von Linienlasten, Freischnitt von Flächenlasten ohne Lager, kursive Formelzeichen, Dezimalkomma in Beschriftungen, maßstabsgetreuer Export (Rastergröße in mm), Objektfarbe und Flächenfüllung, editierbare Länge gebundener Linienlasten, frei bearbeitbare Fachwerkstäbe, Bezeichnung „Linienlast“ statt „Streckenlast“. Die Einträge 2.1.7 bis 2.1.18 unten beschreiben die Neuerungen im Einzelnen.
+
 ## 2.3.0
 Bedienung wie in den Schwester-Apps und auf dem iPad: Tastenkürzel (Strg/⌘+A, C, X, V, D, Pfeiltasten), Zwei-Finger-Verschieben und Pinch-Zoom, Zoom-Knöpfe, Symbole per Finger aus der Leiste ziehen, beim Hineinziehen erscheint sofort das echte Bauteil, eigene Dialoge statt Browser-Meldungen, Statuszeile „Bereit“, neue PDF-Anleitung. Automatische Browsertests (Playwright). Dateiformat unverändert.
 

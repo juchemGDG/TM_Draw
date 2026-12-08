@@ -1,4 +1,4 @@
-# TM-Draw 2.3.0 – Bedienungsanleitung
+# TM-Draw 2.4.0 – Bedienungsanleitung
 
 Browserbasierter Zeichnungseditor für die Technische Mechanik. Online: https://juchemgdg.github.io/TM_Draw/ (ursprüngliche Version von KN-RBG: https://kn-rbg.github.io/Programm_technische_Mechanik/)
 
@@ -143,3 +143,6 @@ Blaue Fangpunkte eines Balkens erscheinen nur noch, wenn er ausgewählt ist oder
 
 ## Bedienung wie in den Schwester-Apps und auf dem iPad (2.3.0)
 Tastenkürzel: Strg/⌘+A wählt alles aus, Strg/⌘+C/X/V kopiert, schneidet aus und fügt ein (auch auf einer anderen Zeichnungsseite), Strg/⌘+D dupliziert, Pfeiltasten verschieben die Auswahl (Umschalt: fein). Beim Hineinziehen eines Symbols erscheint sofort das echte Bauteil und rastet an Balken ein. iPad: mit zwei Fingern verschieben und zoomen, Symbole waagerecht aus der Leiste ziehen; Zoom-Knöpfe −/+ neben dem Zoomfeld. Hinweise, Rückfragen und Eingaben erscheinen als eigene Dialoge statt als Browser-Meldungen; die Wiederherstellungskopie bleibt erhalten, solange die Rückfrage beim Start offen ist. Die Statuszeile zeigt im Ruhezustand „Bereit“. Neu erzeugte PDF-Anleitung. Dateiformat unverändert.
+
+## Neuerungen aus der Version von KN-RBG (2.4.0)
+Neuerungen aus TM-Draw 2.1.7–2.1.18 von KN-RBG übernommen: Fangpunkte an Flächenlasten und an den Enden von Linienlasten, Freischnitt von Flächenlasten ohne Lager, kursive Formelzeichen, Dezimalkomma in Beschriftungen, maßstabsgetreuer Export (Rastergröße in mm), Objektfarbe und Flächenfüllung, editierbare Länge gebundener Linienlasten, frei bearbeitbare Fachwerkstäbe, Bezeichnung „Linienlast“ statt „Streckenlast“. Die Abschnitte 2.1.7 bis 2.1.18 oben beschreiben sie im Einzelnen. Den maßstabsgetreuen Export schaltet man im Dialog Exportieren mit „Maßstabsgetreu exportieren (Rastergröße auf Papier)“ ein; Objektfarbe und Flächenfüllung stehen im Eigenschaftenfeld unter „Darstellung“.
